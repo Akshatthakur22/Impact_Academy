@@ -1,0 +1,52 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Liquid Glass Palette */
+  --color-apple-canvas: #F5F5F7;
+  --color-apple-platter: #FFFFFF;
+  --color-apple-accent: #0071E3;
+  --color-apple-secondary: #86868B;
+  --color-apple-divider: rgba(0, 0, 0, 0.08);
+
+  /* Squircles & Depth */
+  --radius-apple: 24px;
+  --shadow-liquid: 0 10px 40px rgba(0, 0, 0, 0.04), 0 2px 4px rgba(0, 0, 0, 0.02);
+  --shadow-active: 0 20px 50px rgba(0, 0, 0, 0.08);
+
+  /* Animation Constants */
+  --spring-duration: 0.5s;
+}
+
+@utility apple-canvas {
+  background-color: var(--color-apple-canvas);
+  min-height: 100vh;
+}
+
+@utility soft-platter {
+  background-color: var(--color-apple-platter);
+  border-radius: var(--radius-apple);
+  box-shadow: var(--shadow-liquid);
+  border: 1px solid var(--color-apple-divider);
+  transition: all 0.3s cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+@utility haptic-press {
+  transition: transform 0.1s cubic-bezier(0.2, 0, 0.2, 1);
+
+  &:active {
+    transform: scale(0.97);
+  }
+}
+
+/* Safe Area Protection */
+:root {
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+body {
+  background-color: var(--color-apple-canvas);
+  color: #1D1D1F;
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "cv02", "cv03", "cv04", "ss01";
+}
