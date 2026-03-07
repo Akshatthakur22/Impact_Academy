@@ -1,0 +1,9 @@
+export { default as Navbar } from './Navbar';
+export { default as HeroSection } from './HeroSection';
+export { default as ProgramsSection } from './ProgramsSection';
+export { default as TransformationSection } from './TransformationSection';
+export { default as AchievementsSection } from './AchievementsSection';
+export { default as CoachesSection } from './CoachesSection';
+export { default as BranchesSection } from './BranchesSection';
+export { default as FinalCTA } from './FinalCTA';
+export { default as Footer } from './Footer';

@@ -66,6 +66,7 @@ class Student(Base):
     batch_enrollments = relationship("BatchStudent", back_populates="student")
     attendance_records = relationship("Attendance", back_populates="student")
     payments = relationship("Payment", back_populates="student")
+    achievements = relationship("Achievement", back_populates="student")
 
     def __repr__(self) -> str:
         return f"<Student id={self.id} name={self.name} status={self.status}>"
