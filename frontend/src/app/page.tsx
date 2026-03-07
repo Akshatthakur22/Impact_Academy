@@ -77,10 +77,10 @@ export default function LandingPage() {
               Log In
             </Link>
             <Link
-              href="/register"
+              href="/login"
               className="px-6 py-2.5 text-xs font-black uppercase tracking-widest bg-apple-accent text-white rounded-full hover:shadow-xl hover:shadow-apple-accent/20 active:scale-95 transition-all"
             >
-              Join Now
+              Access Portal
             </Link>
           </div>
         </div>
@@ -125,10 +125,10 @@ export default function LandingPage() {
               className="flex items-center gap-6"
             >
               <Link
-                href="/register"
+                href="/login"
                 className="group flex items-center gap-3 px-8 py-5 text-sm font-black bg-[#1D1D1F] text-white rounded-[24px] shadow-2xl hover:bg-black active:scale-95 transition-all"
               >
-                Get Started
+                Access Portal
                 <HiOutlineChevronRight className="group-hover:translate-x-1 transition-transform" />
               </Link>
               <div className="hidden sm:block">
@@ -314,10 +314,10 @@ export default function LandingPage() {
             Ready to make <br /> an <span className="text-apple-accent">Impact?</span>
           </h2>
           <Link
-            href="/register"
+            href="/login"
             className="inline-block px-12 py-6 text-sm font-black bg-[#1D1D1F] text-white rounded-[24px] shadow-2xl hover:scale-105 active:scale-95 transition-all"
           >
-            Start Your Journey
+            Access Portal
           </Link>
         </div>
       </section>

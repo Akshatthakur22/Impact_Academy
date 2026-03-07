@@ -3,9 +3,10 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { usePathname } from 'next/navigation';
-import { LucideIcon, Home, Users, CreditCard, User, LayoutGrid, LogOut } from 'lucide-react';
+import { LucideIcon, Home, Users, CreditCard, User, LayoutGrid, LogOut, Bell } from 'lucide-react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { useNotifications } from '@/hooks/useData';
 
 interface NavItem {
     icon: LucideIcon;
@@ -39,6 +40,24 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
     const { user, logout } = useAuth();
     const [showProfileMenu, setShowProfileMenu] = React.useState(false);
     const navItems = user ? NAVIGATION_MAP[user.role] || [] : [];
+    const { unread_count } = useNotifications();
+    const menuRef = React.useRef<HTMLDivElement>(null);
+
+    React.useEffect(() => {
+        function handleClickOutside(event: MouseEvent | TouchEvent) {
+            if (menuRef.current && !menuRef.current.contains(event.target as Node)) {
+                setShowProfileMenu(false);
+            }
+        }
+        if (showProfileMenu) {
+            document.addEventListener('mousedown', handleClickOutside);
+            document.addEventListener('touchstart', handleClickOutside);
+        }
+        return () => {
+            document.removeEventListener('mousedown', handleClickOutside);
+            document.removeEventListener('touchstart', handleClickOutside);
+        };
+    }, [showProfileMenu]);
 
     return (
         <div className="apple-canvas flex flex-col transition-colors duration-500">
@@ -49,27 +68,30 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
                         <img src="/logo.png" alt="Impact Academy Logo" className="h-8 w-8 object-contain" />
                         <span className="text-lg font-bold tracking-tight text-[#1D1D1F]">Impact Academy</span>
                     </Link>
-                    <div className="relative">
-                        <button
-                            onClick={() => setShowProfileMenu(!showProfileMenu)}
-                            className="h-9 w-9 rounded-full bg-apple-canvas flex items-center justify-center border border-apple-divider active:scale-90 transition-transform cursor-pointer"
-                        >
-                            <User size={18} className="text-apple-secondary" />
-                        </button>
+                    <div className="flex items-center gap-4">
+                        {user?.role === 'parent' && (
+                            <Link href="/parent/notifications" className="relative p-2 active:scale-95 transition-transform">
+                                <Bell size={20} className="text-[#1D1D1F]" />
+                                {unread_count > 0 && (
+                                    <span className="absolute top-1.5 right-1.5 w-2 h-2 bg-red-500 rounded-full ring-2 ring-white" />
+                                )}
+                            </Link>
+                        )}
+                        <div className="relative" ref={menuRef}>
+                            <button
+                                onClick={() => setShowProfileMenu(!showProfileMenu)}
+                                className="h-9 w-9 rounded-full bg-apple-canvas flex items-center justify-center border border-apple-divider active:scale-90 transition-transform cursor-pointer"
+                            >
+                                <User size={18} className="text-apple-secondary" />
+                            </button>
 
-                        <AnimatePresence>
-                            {showProfileMenu && (
-                                <>
-                                    {/* Backdrop for closing */}
-                                    <div
-                                        className="fixed inset-0 z-[-1]"
-                                        onClick={() => setShowProfileMenu(false)}
-                                    />
+                            <AnimatePresence>
+                                {showProfileMenu && (
                                     <motion.div
                                         initial={{ opacity: 0, scale: 0.9, y: 10 }}
                                         animate={{ opacity: 1, scale: 1, y: 0 }}
                                         exit={{ opacity: 0, scale: 0.9, y: 10 }}
-                                        className="absolute right-0 mt-3 w-48 py-2 bg-white/90 backdrop-blur-2xl rounded-[20px] border border-black/[0.05] shadow-liquid overflow-hidden origin-top-right"
+                                        className="absolute right-0 mt-3 w-48 py-2 bg-white/90 backdrop-blur-2xl rounded-[20px] border border-black/[0.05] shadow-liquid overflow-hidden origin-top-right z-50"
                                     >
                                         <div className="px-4 py-2 border-b border-apple-divider mb-1">
                                             <p className="text-[10px] font-black uppercase tracking-widest text-apple-secondary">Signed in as</p>
@@ -84,9 +106,9 @@ export default function MobileLayout({ children }: { children: React.ReactNode }
                                             Logout
                                         </button>
                                     </motion.div>
-                                </>
-                            )}
-                        </AnimatePresence>
+                                )}
+                            </AnimatePresence>
+                        </div>
                     </div>
                 </div>
             </header>

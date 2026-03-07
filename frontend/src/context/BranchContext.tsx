@@ -1,7 +1,7 @@
 'use client';
 
 import React, { createContext, useContext, useState, useEffect } from 'react';
-import api from '@/lib/api';
+import { sharedFetchWithCache } from '@/hooks/useData';
 
 type Branch = {
     id: number;
@@ -25,10 +25,10 @@ export function BranchProvider({ children }: { children: React.ReactNode }) {
     const [branches, setBranches] = useState<Branch[]>([]);
 
     useEffect(() => {
-        // Fetch available branches on load
+        // Fetch available branches on load seamlessly
         const fetchBranches = async () => {
             try {
-                const { data } = await api.get('/branches');
+                const { data } = await sharedFetchWithCache('/branches');
                 setBranches(data);
             } catch (err) {
                 console.error("Failed to load branches", err);

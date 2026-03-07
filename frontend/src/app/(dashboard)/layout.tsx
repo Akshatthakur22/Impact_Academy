@@ -11,17 +11,18 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     const { user, isLoading } = useAuth();
     const router = useRouter();
 
-    if (isLoading) {
+    React.useEffect(() => {
+        if (!isLoading && !user) {
+            router.push('/login');
+        }
+    }, [isLoading, user, router]);
+
+    if (isLoading || !user) {
         return (
             <div className="min-h-screen bg-[var(--color-background)] flex items-center justify-center">
                 <Loader size="lg" />
             </div>
         );
-    }
-
-    if (!user) {
-        router.push('/login');
-        return null;
     }
 
     return (

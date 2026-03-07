@@ -11,7 +11,7 @@ import { motion } from 'framer-motion';
 
 export default function LoginPage() {
     const { login } = useAuth();
-    const [email, setEmail] = useState('');
+    const [identifier, setIdentifier] = useState('');
     const [password, setPassword] = useState('');
     const [loading, setLoading] = useState(false);
 
@@ -19,7 +19,7 @@ export default function LoginPage() {
         e.preventDefault();
         setLoading(true);
         try {
-            await login(email, password);
+            await login(identifier, password);
             toast.success('Welcome back!');
         } catch (err: unknown) {
             const message = (err as { response?: { data?: { detail?: string } } })?.response?.data?.detail || 'Login failed';
@@ -63,11 +63,11 @@ export default function LoginPage() {
                     <form onSubmit={handleSubmit} className="space-y-6">
                         <div className="space-y-4">
                             <Input
-                                label="Email Address"
-                                type="email"
-                                placeholder="you@apple.com"
-                                value={email}
-                                onChange={(e) => setEmail(e.target.value)}
+                                label="System ID or Email"
+                                type="text"
+                                placeholder="IMP-0001 or you@apple.com"
+                                value={identifier}
+                                onChange={(e) => setIdentifier(e.target.value)}
                                 icon={<HiOutlineMail size={20} />}
                                 required
                             />
@@ -87,14 +87,6 @@ export default function LoginPage() {
                         </Button>
                     </form>
 
-                    <div className="pt-4 text-center">
-                        <p className="text-sm font-medium text-apple-secondary">
-                            New here?{' '}
-                            <Link href="/register" className="text-apple-accent font-black hover:underline underline-offset-4">
-                                Join the Academy
-                            </Link>
-                        </p>
-                    </div>
                 </motion.div>
 
                 {/* Secure Notice */}

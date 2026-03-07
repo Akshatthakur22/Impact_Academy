@@ -9,6 +9,7 @@ from pydantic import BaseModel
 
 class StudentCreate(BaseModel):
     name: str
+    email: str | None = None
     home_branch_id: int
     age: int | None = None
     gender: str | None = None

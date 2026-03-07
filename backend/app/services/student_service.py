@@ -13,8 +13,13 @@ from app.models.student import Student, StudentStatus
 from app.models.batch import BatchStudent
 from app.models.parent import Parent
 from app.models.coach import Coach
+from app.models.user import User, Role
+from app.utils.security import hash_password
 from app.schemas.student import StudentCreate, StudentUpdate, BatchAssignment
 from app.utils.exceptions import NotFoundException, BadRequestException
+
+import string
+import random
 
 
 async def list_students(
@@ -84,10 +89,46 @@ async def get_student(student_id: int, db: AsyncSession) -> Student:
 
 
 async def create_student(data: StudentCreate, db: AsyncSession) -> Student:
-    """Create a new student."""
-    student = Student(**data.model_dump())
+    """Create a new student and generate a tracker system id and password."""
+    student_data = data.model_dump(exclude={"email"})
+    student = Student(**student_data)
     db.add(student)
     await db.flush()
+    
+    if data.email:
+        system_id = f"IMP-{student.id:04d}"
+        chars = string.ascii_letters + string.digits
+        generated_pwd = ''.join(random.choice(chars) for _ in range(8))
+        
+        role_result = await db.execute(select(Role).where(Role.name == "parent"))
+        role = role_result.scalar_one_or_none()
+        
+        if role:
+            user = User(
+                name=student.name,
+                email=data.email,
+                system_id=system_id,
+                password_hash=hash_password(generated_pwd),
+                role_id=role.id
+            )
+            db.add(user)
+            await db.flush()
+            
+            parent = Parent(user_id=user.id)
+            db.add(parent)
+            await db.flush()
+            
+            if not student.parent_id:
+                student.parent_id = parent.id
+                await db.flush()
+                
+            # Simulate sending email
+            print(f"--- EMAIL TO {data.email} ---")
+            print(f"Welcome {student.name}!")
+            print(f"System ID: {system_id}")
+            print(f"Password: {generated_pwd}")
+            print("-------------------------------")
+            
     return student
 
 

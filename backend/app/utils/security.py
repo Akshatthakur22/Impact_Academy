@@ -13,7 +13,7 @@ from app.config import get_settings
 settings = get_settings()
 
 # ── Password Hashing ────────────────────────────────────────────────
-pwd_context = CryptContext(schemes=["bcrypt"], deprecated="auto")
+pwd_context = CryptContext(schemes=["bcrypt"], bcrypt__rounds=4, deprecated="auto")
 
 
 def hash_password(password: str) -> str:

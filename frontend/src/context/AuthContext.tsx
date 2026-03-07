@@ -9,7 +9,7 @@ import api from '@/lib/api';
 interface AuthContextType {
     user: User | null;
     isLoading: boolean;
-    login: (email: string, password: string) => Promise<void>;
+    login: (identifier: string, password: string) => Promise<void>;
     register: (name: string, email: string, password: string, role: string, specialization?: string) => Promise<void>;
     logout: () => void;
 }
@@ -29,8 +29,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setIsLoading(false);
     }, []);
 
-    const login = useCallback(async (email: string, password: string) => {
-        const { data } = await api.post<AuthTokens>('/auth/login', { email, password });
+    const login = useCallback(async (identifier: string, password: string) => {
+        const { data } = await api.post<AuthTokens>('/auth/login', { identifier, password });
         saveAuth(data);
         setUser(data.user);
         router.push(`/${data.user.role}`);

@@ -3,12 +3,14 @@
 import React, { useState, useEffect } from 'react';
 import Card from '@/components/ui/Card';
 import Loader from '@/components/ui/Loader';
-import { useStudents } from '@/hooks/useData';
-import api from '@/lib/api';
+import { useStudents, sharedFetchWithCache } from '@/hooks/useData';
 import { Student } from '@/types';
 import { AttendanceReport } from '@/types';
 import { motion } from 'framer-motion';
 import { HiOutlineCheckCircle, HiOutlineXCircle, HiOutlineChartPie } from 'react-icons/hi';
+import CircularProgress from '@/components/analytics/CircularProgress';
+import AttendanceTrendChart from '@/components/analytics/AttendanceTrendChart';
+import AttendanceHeatmap from '@/components/analytics/AttendanceHeatmap';
 
 export default function ParentAttendancePage() {
     const { students, loading: studentsLoading } = useStudents();
@@ -20,7 +22,7 @@ export default function ParentAttendancePage() {
         setLoading(true);
         Promise.all(
             students.map((s: Student) =>
-                api.get(`/attendance/student/${s.id}`).then((res) => ({ id: s.id, data: res.data }))
+                sharedFetchWithCache(`/attendance/student/${s.id}`).then((res) => ({ id: s.id, data: res.data }))
                     .catch(() => ({ id: s.id, data: null }))
             )
         ).then((results) => {
@@ -64,49 +66,36 @@ export default function ParentAttendancePage() {
                                     </h3>
 
                                     {report ? (
-                                        <div className="flex flex-col sm:flex-row items-center gap-8">
+                                        <div className="flex flex-col gap-6">
                                             {/* Minimalist Attendance Ring */}
-                                            <div className="relative w-32 h-32 flex items-center justify-center">
-                                                <svg className="w-full h-full transform -rotate-90" viewBox="0 0 36 36">
-                                                    <circle cx="18" cy="18" r="16" fill="none" stroke="rgba(0,0,0,0.03)" strokeWidth="3" />
-                                                    <motion.circle
-                                                        initial={{ strokeDasharray: "0 100" }}
-                                                        animate={{ strokeDasharray: `${report.attendance_percentage} 100` }}
-                                                        transition={{ duration: 1.5, ease: "easeOut" }}
-                                                        cx="18" cy="18" r="16" fill="none"
-                                                        stroke="var(--color-apple-accent)" strokeWidth="3"
-                                                        strokeLinecap="round"
-                                                    />
-                                                </svg>
-                                                <div className="absolute inset-0 flex flex-col items-center justify-center">
-                                                    <span className="text-2xl font-black text-[#1D1D1F]">
-                                                        {Math.round(report.attendance_percentage)}%
-                                                    </span>
-                                                    <p className="text-[9px] font-black text-apple-secondary uppercase tracking-tighter">Engagement</p>
-                                                </div>
+                                            <div className="flex justify-center">
+                                                <CircularProgress percentage={report.attendance_percentage} />
                                             </div>
 
-                                            <div className="flex-1 grid grid-cols-1 gap-3 w-full">
-                                                <div className="flex items-center justify-between p-3 bg-apple-canvas rounded-2xl border border-apple-divider">
-                                                    <div className="flex items-center gap-2 text-xs font-bold text-apple-secondary uppercase">
+                                            <AttendanceTrendChart studentId={s.id} />
+                                            <AttendanceHeatmap studentId={s.id} />
+
+                                            <div className="grid grid-cols-1 sm:grid-cols-3 gap-3 w-full mt-4">
+                                                <div className="flex flex-col p-3 bg-apple-canvas rounded-2xl border border-apple-divider">
+                                                    <div className="flex items-center gap-2 text-xs font-bold text-apple-secondary uppercase mb-1">
                                                         <HiOutlineCheckCircle className="text-green-500" size={16} />
                                                         <span>Present</span>
                                                     </div>
-                                                    <span className="text-sm font-black text-[#1D1D1F]">{report.present_days} Sessions</span>
+                                                    <span className="text-xl font-black text-[#1D1D1F]">{report.present_days} <span className="text-sm">Days</span></span>
                                                 </div>
-                                                <div className="flex items-center justify-between p-3 bg-apple-canvas rounded-2xl border border-apple-divider">
-                                                    <div className="flex items-center gap-2 text-xs font-bold text-apple-secondary uppercase">
+                                                <div className="flex flex-col p-3 bg-apple-canvas rounded-2xl border border-apple-divider">
+                                                    <div className="flex items-center gap-2 text-xs font-bold text-apple-secondary uppercase mb-1">
                                                         <HiOutlineXCircle className="text-red-500" size={16} />
                                                         <span>Absent</span>
                                                     </div>
-                                                    <span className="text-sm font-black text-[#1D1D1F]">{report.absent_days} Sessions</span>
+                                                    <span className="text-xl font-black text-[#1D1D1F]">{report.absent_days} <span className="text-sm">Days</span></span>
                                                 </div>
-                                                <div className="flex items-center justify-between p-3 bg-apple-canvas/50 rounded-2xl border border-dashed border-apple-divider">
-                                                    <div className="flex items-center gap-2 text-[10px] font-bold text-apple-secondary uppercase">
+                                                <div className="flex flex-col p-3 bg-apple-canvas/50 rounded-2xl border border-dashed border-apple-divider">
+                                                    <div className="flex items-center gap-2 text-[10px] font-bold text-apple-secondary uppercase mb-1">
                                                         <HiOutlineChartPie className="text-apple-accent" size={14} />
                                                         <span>Total Schedule</span>
                                                     </div>
-                                                    <span className="text-sm font-bold text-apple-secondary">{report.total_days}</span>
+                                                    <span className="text-xl font-bold text-apple-secondary">{report.total_days} <span className="text-sm">Days</span></span>
                                                 </div>
                                             </div>
                                         </div>

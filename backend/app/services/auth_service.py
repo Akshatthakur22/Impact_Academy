@@ -86,6 +86,7 @@ async def register_user(data: RegisterRequest, db: AsyncSession) -> dict:
         "token_type": "bearer",
         "user": {
             "id": user.id,
+            "system_id": user.system_id,
             "name": user.name,
             "email": user.email,
             "role": role.name,
@@ -102,7 +103,7 @@ async def login_user(data: LoginRequest, db: AsyncSession) -> dict:
     stmt = (
         select(User)
         .options(joinedload(User.role))
-        .where(User.email == data.email)
+        .where((User.email == data.identifier) | (User.system_id == data.identifier))
     )
     result = await db.execute(stmt)
     user = result.unique().scalar_one_or_none()
@@ -123,6 +124,7 @@ async def login_user(data: LoginRequest, db: AsyncSession) -> dict:
         "token_type": "bearer",
         "user": {
             "id": user.id,
+            "system_id": user.system_id,
             "name": user.name,
             "email": user.email,
             "role": user.role.name,
@@ -171,6 +173,7 @@ async def refresh_tokens(refresh_token_str: str, db: AsyncSession) -> dict:
         "token_type": "bearer",
         "user": {
             "id": user.id,
+            "system_id": user.system_id,
             "name": user.name,
             "email": user.email,
             "role": user.role.name,

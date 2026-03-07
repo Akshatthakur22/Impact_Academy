@@ -22,7 +22,7 @@ export default function StudentsPage() {
     const { selectedBranchId } = useBranch();
     const { students, total, loading, refetch } = useStudents({ status: statusFilter || undefined, branch_id: selectedBranchId || undefined });
     const [showModal, setShowModal] = useState(false);
-    const [form, setForm] = useState({ name: '', age: '', gender: '', membership_start: '', membership_end: '' });
+    const [form, setForm] = useState({ name: '', email: '', age: '', gender: '', membership_start: '', membership_end: '' });
     const [submitting, setSubmitting] = useState(false);
 
     // Detail Modal States
@@ -45,6 +45,7 @@ export default function StudentsPage() {
         try {
             await api.post('/students', {
                 name: form.name,
+                email: form.email || null,
                 home_branch_id: selectedBranchId || 1,
                 age: form.age ? parseInt(form.age) : null,
                 gender: form.gender || null,
@@ -53,7 +54,7 @@ export default function StudentsPage() {
             });
             toast.success('Student created!');
             setShowModal(false);
-            setForm({ name: '', age: '', gender: '', membership_start: '', membership_end: '' });
+            setForm({ name: '', email: '', age: '', gender: '', membership_start: '', membership_end: '' });
             refetch();
         } catch {
             toast.error('Failed to create student.');
@@ -219,7 +220,10 @@ export default function StudentsPage() {
             {/* Liquid Modal for Identity Creation */}
             <Modal isOpen={showModal} onClose={() => setShowModal(false)} title="New Identity">
                 <form onSubmit={handleCreate} className="space-y-6">
-                    <Input label="Identity Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="John Appleseed" />
+                    <div className="grid grid-cols-2 gap-4">
+                        <Input label="Identity Name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="John Appleseed" />
+                        <Input label="Email (for Portal Access)" type="email" value={form.email} onChange={(e) => setForm({ ...form, email: e.target.value })} placeholder="student@example.com" />
+                    </div>
 
                     <div className="grid grid-cols-2 gap-4">
                         <Input label="Age" type="number" value={form.age} onChange={(e) => setForm({ ...form, age: e.target.value })} placeholder="18" />
@@ -388,7 +392,7 @@ export default function StudentsPage() {
                                                 <p className="text-xs text-apple-secondary font-medium mt-0.5">{formatDate(p.paid_at)} • {p.mode.toUpperCase()}</p>
                                             </div>
                                             <span className={`px-3 py-1 text-[10px] font-black uppercase tracking-widest rounded-full ${p.status === 'completed' ? 'bg-green-100 text-green-700' :
-                                                    p.status === 'pending' ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700'
+                                                p.status === 'pending' ? 'bg-orange-100 text-orange-700' : 'bg-red-100 text-red-700'
                                                 }`}>
                                                 {p.status}
                                             </span>

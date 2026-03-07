@@ -6,7 +6,7 @@ from pydantic import BaseModel, EmailStr
 
 
 class LoginRequest(BaseModel):
-    email: EmailStr
+    identifier: str
     password: str
 
 
@@ -32,6 +32,7 @@ class TokenResponse(BaseModel):
 class UserBrief(BaseModel):
     """Minimal user info returned with tokens."""
     id: int
+    system_id: str | None = None
     name: str
     email: str
     role: str
