@@ -8,6 +8,7 @@ import {
   AchievementsSection,
   CoachesSection,
   BranchesSection,
+  SocialMediaSection,
   FinalCTA,
   Footer,
 } from '@/components/landing';
@@ -33,9 +34,11 @@ export default function LandingPage() {
       <TransformationSection />
       <AchievementsSection />
       <CoachesSection />
+      <SocialMediaSection />
       <BranchesSection />
       <FinalCTA />
       <Footer />
+      
     </div>
   );
 }

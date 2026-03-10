@@ -18,7 +18,7 @@ export default function BranchesPage() {
 
     return (
         <>
-            <section className="relative py-32 px-6 bg-gradient-to-b from-[#F5F5F7] to-white overflow-hidden">
+            <section className="relative py-32 px-6 bg-white overflow-hidden">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-green-500/5 rounded-full blur-[120px] pointer-events-none" />
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-black uppercase tracking-[0.4em] text-[#0071E3] mb-4">Our Locations</motion.p>

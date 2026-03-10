@@ -1,194 +1,232 @@
 'use client';
 
-import React from 'react';
-import { motion } from 'framer-motion';
-import Link from 'next/link';
-import api from '@/lib/api';
-import { Swords, Dumbbell, Flower2, Shield, Flame, ChevronRight, ArrowRight } from 'lucide-react';
+import React from "react";
+import { motion } from "framer-motion";
+import Link from "next/link";
+import api from "@/lib/api";
+import { PROGRAMS } from "@/data/programs";
+import { ArrowRight, ChevronRight, Activity, Shield, Zap, Sparkles, Star, Clock, User, Target } from "lucide-react";
 
-type Program = {
-    id: number;
-    name: string;
-    slug: string;
-    description: string | null;
-    short_desc: string | null;
-    age_group: string | null;
-    difficulty: string | null;
-    duration: string | null;
-    image_url: string | null;
-    icon_name: string | null;
+const fadeUp: any = {
+  hidden: { opacity: 0, y: 40 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.8, ease: [0.16, 1, 0.3, 1] } }
 };
 
-const ICON_MAP: Record<string, React.ReactNode> = {
-    Swords: <Swords size={28} />,
-    Dumbbell: <Dumbbell size={28} />,
-    Flower2: <Flower2 size={28} />,
-    Shield: <Shield size={28} />,
-    Flame: <Flame size={28} />,
-};
-
-const PROGRAM_IMAGES: Record<string, string> = {
-    wushu: 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
-    gymnastics: 'https://images.unsplash.com/photo-1566241134883-13eb2393a3cc?q=80&w=800&auto=format&fit=crop',
-    yoga: 'https://images.unsplash.com/photo-1544367567-0f2fcb009e0b?q=80&w=800&auto=format&fit=crop',
-    'self-defence': 'https://images.unsplash.com/photo-1555597408-26bc8e548a46?q=80&w=800&auto=format&fit=crop',
-    'fitness-training': 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop',
-};
-
-const DIFFICULTY_COLORS: Record<string, string> = {
-    beginner: 'bg-green-100 text-green-700',
-    intermediate: 'bg-orange-100 text-orange-700',
-    advanced: 'bg-red-100 text-red-700',
+const staggerContainer: any = {
+  hidden: { opacity: 0 },
+  visible: { opacity: 1, transition: { staggerChildren: 0.15 } }
 };
 
 export default function ProgramsPage() {
-    const [programs, setPrograms] = React.useState<Program[]>([]);
-    const [loading, setLoading] = React.useState(true);
+  const [programs, setPrograms] = React.useState<any[]>([]);
+  const [loading, setLoading] = React.useState(true);
 
-    React.useEffect(() => {
-        api.get('/public/programs')
-            .then((res) => setPrograms(res.data))
-            .catch(console.error)
-            .finally(() => setLoading(false));
-    }, []);
+  React.useEffect(() => {
+    api
+      .get("/public/programs")
+      .then((res) => setPrograms(res.data))
+      .catch(() => { })
+      .finally(() => setLoading(false));
+  }, []);
 
-    return (
-        <>
-            {/* Hero */}
-            <section className="relative py-32 px-6 bg-gradient-to-b from-[#F5F5F7] to-white overflow-hidden">
-                <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[80%] h-[80%] bg-[#0071E3]/5 rounded-full blur-[120px] pointer-events-none" />
-                <div className="max-w-4xl mx-auto text-center relative z-10">
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        className="text-[11px] font-black uppercase tracking-[0.4em] text-[#0071E3] mb-4"
-                    >
-                        What We Offer
-                    </motion.p>
-                    <motion.h1
-                        initial={{ opacity: 0, y: 20 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        className="text-5xl md:text-7xl font-black tracking-tight mb-6"
-                    >
-                        Our Programs
-                    </motion.h1>
-                    <motion.p
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ delay: 0.1 }}
-                        className="text-lg text-[#86868B] font-medium max-w-2xl mx-auto"
-                    >
-                        From martial arts to mindfulness — discover the program that fits your child&apos;s journey.
-                    </motion.p>
-                </div>
-            </section>
+  const data = programs.length ? programs : (PROGRAMS || []);
 
-            {/* Programs Grid */}
-            <section className="py-20 px-6">
-                <div className="max-w-6xl mx-auto">
-                    {loading ? (
-                        <div className="flex justify-center py-20">
-                            <div className="w-8 h-8 border-2 border-[#0071E3] border-t-transparent rounded-full animate-spin" />
+  return (
+    <div className="bg-[#FAFAFC] text-neutral-800 overflow-x-hidden selection:bg-blue-600/20 w-full">
+
+      {/* 1️⃣ HERO SECTION */}
+      <section className="relative pt-20 pb-16 md:pt-28 md:pb-24 px-6 flex flex-col items-center text-center overflow-hidden">
+        {/* Soft abstract background elements */}
+        <div className="absolute top-[-10%] left-[-10%] w-[500px] h-[500px] bg-[#0071E3]/10 rounded-full blur-[100px] animate-pulse" style={{ animationDuration: '4s' }} />
+        <div className="absolute top-[20%] right-[-10%] w-[600px] h-[600px] bg-purple-500/10 rounded-full blur-[120px] animate-pulse" style={{ animationDuration: '6s' }} />
+
+        <motion.div
+          initial="hidden"
+          animate="visible"
+          variants={staggerContainer}
+          className="relative z-10 max-w-4xl mx-auto flex flex-col items-center"
+        >
+          <motion.div variants={fadeUp} className="inline-flex items-center gap-1.5 md:gap-2 px-3 md:px-4 py-1.5 md:py-2 rounded-full bg-white shadow-sm border border-neutral-100 mb-4 md:mb-6">
+            <Sparkles className="w-4 h-4 text-[#0071E3]" />
+            <span className="text-sm font-semibold text-neutral-600 tracking-wider uppercase">Impact Academy</span>
+          </motion.div>
+
+          <motion.h1
+            variants={fadeUp}
+            className="text-5xl md:text-7xl font-semibold tracking-tight leading-[1.1] mb-6 text-neutral-900"
+          >
+            Train Like a <span className="text-[#0071E3] relative whitespace-nowrap">
+              Champion
+              {/* Playful curved underline */}
+              <svg className="absolute -bottom-2 left-0 w-full h-3 text-[#0071E3]/20" viewBox="0 0 100 10" preserveAspectRatio="none">
+                <path d="M0 5 Q 50 10 100 5" stroke="currentColor" strokeWidth="4" fill="none" />
+              </svg>
+            </span>
+          </motion.h1>
+
+          <motion.p
+            variants={fadeUp}
+            className="text-lg md:text-xl text-neutral-500 max-w-2xl leading-relaxed mb-10"
+          >
+            Discover our diverse range of training programs designed to build strength, foster discipline, and unlock your true potential in our modern facilities.
+          </motion.p>
+
+          <motion.div variants={fadeUp} className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <Link
+              href="#programs"
+              className="px-8 py-4 bg-[#0071E3] text-white rounded-2xl font-semibold text-lg hover:bg-[#005bb5] hover:scale-105 active:scale-95 transition-all duration-300 shadow-lg shadow-blue-600/20 flex items-center justify-center gap-2"
+            >
+              Explore Programs <ArrowRight className="w-5 h-5" />
+            </Link>
+            <Link
+              href="/contact"
+              className="px-8 py-4 bg-white text-neutral-900 rounded-2xl font-semibold text-lg hover:bg-neutral-50 hover:scale-105 active:scale-95 transition-all duration-300 shadow-sm border border-neutral-200 flex items-center justify-center gap-2"
+            >
+              Book a Trial
+            </Link>
+          </motion.div>
+        </motion.div>
+      </section>
+      {/* 2️⃣ & 5️⃣ PROGRAM SHOWCASE & DETAILS */}
+      <section id="programs" className="py-24 md:py-32 px-6 overflow-hidden relative">
+        {/* Playful background blob */}
+        <div className="absolute top-[30%] left-[-20%] w-[800px] h-[800px] bg-sky-100/30 rounded-full blur-[120px] -z-10" />
+
+        <div className="max-w-7xl mx-auto">
+          {loading ? (
+            <div className="flex justify-center py-20">
+              <div className="w-10 h-10 border-4 border-[#0071E3] border-t-transparent rounded-full animate-spin" />
+            </div>
+          ) : (
+            <div className="space-y-24 md:space-y-40">
+              {data.map((p, i) => {
+                const isEven = i % 2 === 0;
+                return (
+                  <motion.div
+                    key={i}
+                    initial="hidden"
+                    whileInView="visible"
+                    viewport={{ once: true, margin: "-100px" }}
+                    variants={fadeUp}
+                    className={`flex flex-col ${isEven ? 'lg:flex-row' : 'lg:flex-row-reverse'} gap-12 lg:gap-24 items-center`}
+                  >
+                    {/* Image Column */}
+                    <div className="w-full lg:w-1/2 relative">
+                      <div className={`absolute -inset-4 md:-inset-8 bg-gradient-to-tr ${isEven ? 'from-blue-100 to-indigo-50' : 'from-purple-100 to-pink-50'} rounded-[3rem] -z-10 rotate-3`} />
+                      <div className="relative w-full aspect-[4/3] rounded-[2.5rem] overflow-hidden shadow-2xl bg-neutral-100">
+                        {p.image_url || p.image ? (
+                          <img
+                            src={p.image_url || p.image}
+                            alt={p.name}
+                            className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                          />
+                        ) : (
+                          <div className="w-full h-full flex flex-col items-center justify-center text-neutral-400 gap-4">
+                            <Activity className="w-16 h-16" />
+                            <span className="text-lg font-medium">Activity Image</span>
+                          </div>
+                        )}
+
+                        {/* 4️⃣ VISUAL ELEMENTS - Floating Badge */}
+                        <div className="absolute top-6 left-6 bg-white/90 backdrop-blur-md border border-white/40 px-5 py-2.5 rounded-full shadow-[0_8px_30px_rgb(0,0,0,0.1)] flex items-center gap-2">
+                          <Star className="w-4 h-4 text-amber-500 fill-amber-500" />
+                          <span className="text-sm font-semibold text-neutral-800 tracking-wide">{p.level || "All Levels"}</span>
                         </div>
-                    ) : (
-                        <div className="space-y-8">
-                            {programs.map((p, idx) => (
-                                <motion.div
-                                    key={p.id}
-                                    initial={{ opacity: 0, y: 30 }}
-                                    whileInView={{ opacity: 1, y: 0 }}
-                                    viewport={{ once: true }}
-                                    transition={{ delay: idx * 0.05 }}
-                                    className="group"
-                                >
-                                    <div className={`flex flex-col ${idx % 2 === 0 ? 'md:flex-row' : 'md:flex-row-reverse'} bg-white rounded-[32px] border border-black/[0.06] overflow-hidden hover:shadow-2xl hover:shadow-black/[0.04] transition-all duration-500`}>
-                                        {/* Image */}
-                                        <div className="md:w-2/5 aspect-[4/3] md:aspect-auto overflow-hidden">
-                                            <img
-                                                src={PROGRAM_IMAGES[p.slug] || 'https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?q=80&w=800'}
-                                                alt={p.name}
-                                                className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
-                                            />
-                                        </div>
-
-                                        {/* Content */}
-                                        <div className="md:w-3/5 p-8 md:p-12 flex flex-col justify-center space-y-6">
-                                            <div className="flex items-center gap-4">
-                                                <div className="w-14 h-14 rounded-2xl bg-[#F5F5F7] flex items-center justify-center text-[#0071E3]">
-                                                    {ICON_MAP[p.icon_name || ''] || <Flame size={28} />}
-                                                </div>
-                                                <div>
-                                                    <h2 className="text-2xl md:text-3xl font-black tracking-tight">{p.name}</h2>
-                                                    <div className="flex items-center gap-2 mt-1">
-                                                        {p.difficulty && (
-                                                            <span className={`text-[10px] font-bold uppercase tracking-widest px-3 py-1 rounded-full ${DIFFICULTY_COLORS[p.difficulty] || 'bg-gray-100 text-gray-600'}`}>
-                                                                {p.difficulty}
-                                                            </span>
-                                                        )}
-                                                        {p.age_group && (
-                                                            <span className="text-[10px] font-bold uppercase tracking-widest text-[#86868B]">
-                                                                {p.age_group}
-                                                            </span>
-                                                        )}
-                                                    </div>
-                                                </div>
-                                            </div>
-
-                                            <p className="text-[#86868B] font-medium leading-relaxed">
-                                                {p.description}
-                                            </p>
-
-                                            <div className="flex items-center gap-6">
-                                                {p.duration && (
-                                                    <div>
-                                                        <p className="text-[9px] font-black uppercase tracking-widest text-[#86868B]">Duration</p>
-                                                        <p className="text-sm font-bold">{p.duration}</p>
-                                                    </div>
-                                                )}
-                                            </div>
-
-                                            <Link
-                                                href={`/enroll?program=${p.slug}`}
-                                                className="inline-flex items-center gap-2 text-[#0071E3] font-bold text-sm group/link"
-                                            >
-                                                Enroll in {p.name}
-                                                <ArrowRight size={16} className="group-hover/link:translate-x-1 transition-transform" />
-                                            </Link>
-                                        </div>
-                                    </div>
-                                </motion.div>
-                            ))}
-                        </div>
-                    )}
-                </div>
-            </section>
-
-            {/* CTA */}
-            <section className="py-32 px-6 bg-[#1D1D1F] text-white text-center">
-                <div className="max-w-3xl mx-auto space-y-8">
-                    <h2 className="text-4xl md:text-6xl font-black tracking-tight">
-                        Can&apos;t decide? <br />
-                        <span className="text-[#0071E3]">Talk to us.</span>
-                    </h2>
-                    <p className="text-gray-400 font-medium text-lg">
-                        Our coaches will help you find the perfect program based on your child&apos;s age, interests, and goals.
-                    </p>
-                    <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
-                        <Link
-                            href="/enroll"
-                            className="px-10 py-4 bg-[#0071E3] text-white rounded-2xl font-black text-sm active:scale-95 transition-transform"
-                        >
-                            Start Enrollment
-                        </Link>
-                        <Link
-                            href="/contact"
-                            className="px-10 py-4 bg-white/10 text-white rounded-2xl font-black text-sm hover:bg-white/15 transition-colors"
-                        >
-                            Get in Touch
-                        </Link>
+                      </div>
                     </div>
-                </div>
-            </section>
-        </>
-    );
+
+                    {/* Content Column */}
+                    <div className="w-full lg:w-1/2 flex flex-col items-start">
+                      <h2 className="text-4xl md:text-5xl font-semibold mb-6 text-neutral-900 tracking-tight">{p.name}</h2>
+
+                      <p className="text-lg text-neutral-500 mb-8 leading-relaxed">
+                        Join our {p.name} program and develop essential physical skills in a supportive, modern environment. From mastering fundamental techniques to advanced conditioning, we tailor the path to your growth.
+                      </p>
+
+                      {/* 5️⃣ PROGRAM DETAILS IN CLEAN LAYOUT */}
+                      <div className="grid grid-cols-2 gap-x-6 gap-y-6 mb-10 w-full bg-white p-6 rounded-[2rem] shadow-sm border border-neutral-100">
+                        <div className="flex items-start gap-3">
+                          <div className="w-10 h-10 rounded-full bg-blue-50 flex items-center justify-center shrink-0">
+                            <User className="w-5 h-5 text-[#0071E3]" />
+                          </div>
+                          <div>
+                            <p className="text-xs text-neutral-400 font-medium uppercase tracking-wider mb-0.5">Suitable Age</p>
+                            <p className="font-semibold text-neutral-900">{p.age || "6+ years"}</p>
+                          </div>
+                        </div>
+
+                        <div className="flex items-start gap-3">
+                          <div className="w-10 h-10 rounded-full bg-purple-50 flex items-center justify-center shrink-0">
+                            <Clock className="w-5 h-5 text-purple-600" />
+                          </div>
+                          <div>
+                            <p className="text-xs text-neutral-400 font-medium uppercase tracking-wider mb-0.5">Frequency</p>
+                            <p className="font-semibold text-neutral-900">{p.classes || "3 classes/week"}</p>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Benefits Pills */}
+                      <div className="flex flex-wrap gap-3 mb-10">
+                        {(p.benefits || ["Confidence", "Fitness", "Focus"]).slice(0, 4).map((benefit: string, idx: number) => (
+                          <span key={idx} className="px-4 py-2 bg-neutral-100 text-neutral-700 rounded-full text-sm font-medium flex items-center gap-2">
+                            <div className="w-1.5 h-1.5 rounded-full bg-[#0071E3]" />
+                            {benefit}
+                          </span>
+                        ))}
+                      </div>
+
+                      <Link
+                        href={`/contact`}
+                        className="group inline-flex items-center gap-2 text-[#0071E3] font-semibold text-lg hover:text-[#005bb5] transition-colors"
+                      >
+                        Learn more about {p.name}
+                        <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center group-hover:bg-[#0071E3] group-hover:text-white transition-colors">
+                          <ArrowRight className="w-4 h-4" />
+                        </div>
+                      </Link>
+                    </div>
+                  </motion.div>
+                );
+              })}
+            </div>
+          )}
+        </div>
+      </section>
+
+      {/* 6️⃣ CALL TO ACTION */}
+      <section className="py-24 md:py-32 px-6 relative overflow-hidden">
+        {/* 4️⃣ VISUAL ELEMENTS - Playful floating shapes */}
+        <div className="absolute top-10 left-10 w-24 h-24 border-4 border-[#0071E3]/20 rounded-full animate-[spin_10s_linear_infinite]" />
+        <div className="absolute top-1/2 right-20 w-8 h-8 border-4 border-amber-400/40 rotate-45 animate-bounce" style={{ animationDuration: '3s' }} />
+
+        <motion.div
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeUp}
+          className="max-w-5xl mx-auto bg-[#0071E3] rounded-[3rem] md:rounded-[4rem] p-12 md:p-24 text-center text-white relative shadow-xl shadow-blue-500/10 border-4 border-blue-400/20 overflow-visible"
+        >
+          {/* Inner Glow */}
+          <div className="absolute top-[0%] left-0 w-full max-w-lg h-full bg-blue-400 blur-[100px] opacity-30 rounded-full pointer-events-none" />
+
+          <div className="relative z-10 flex flex-col items-center">
+            <h2 className="text-4xl md:text-6xl font-semibold mb-6 tracking-tight">
+              Start Your Journey
+            </h2>
+            <p className="text-lg md:text-xl text-blue-100 max-w-2xl mx-auto mb-12 leading-relaxed">
+              Step into a world of transformation. Whether you're an absolute beginner or looking to perfect your skills, there's a place for you at our academy.
+            </p>
+            <Link
+              href="/enroll"
+              className="px-12 py-5 bg-white text-[#0071E3] rounded-full font-bold text-xl hover:bg-neutral-50 hover:scale-105 active:scale-95 transition-all duration-300 shadow-xl flex items-center gap-2"
+            >
+              Enroll Now <ChevronRight className="w-6 h-6" />
+            </Link>
+          </div>
+        </motion.div>
+      </section>
+
+    </div>
+  );
 }

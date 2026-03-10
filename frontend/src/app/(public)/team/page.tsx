@@ -27,7 +27,7 @@ export default function TeamPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative py-32 px-6 bg-gradient-to-b from-[#F5F5F7] to-white overflow-hidden">
+            <section className="relative py-32 px-6 bg-white overflow-hidden">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-purple-500/5 rounded-full blur-[120px] pointer-events-none" />
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-black uppercase tracking-[0.4em] text-[#0071E3] mb-4">
@@ -36,7 +36,7 @@ export default function TeamPage() {
                     <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-5xl md:text-7xl font-black tracking-tight mb-6">
                         The Team
                     </motion.h1>
-                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-lg text-[#86868B] font-medium max-w-2xl mx-auto">
+                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-lg text-neutral-500 font-medium max-w-2xl mx-auto">
                         Expert coaches who don&apos;t just teach — they inspire, mentor, and push you to become your best.
                     </motion.p>
                 </div>
@@ -58,7 +58,7 @@ export default function TeamPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.08 }}
-                                    className="bg-white rounded-[28px] border border-black/[0.06] p-8 text-center hover:shadow-xl hover:shadow-black/[0.03] transition-all group"
+                                    className="bg-white rounded-[2rem] md:rounded-[2.5rem] border border-neutral-100 p-8 text-center hover:shadow-xl hover:shadow-black/[0.03] transition-all group shadow-sm"
                                 >
                                     <div className={`w-20 h-20 rounded-3xl ${AVATAR_COLORS[idx % AVATAR_COLORS.length]} flex items-center justify-center mx-auto mb-6 group-hover:scale-110 transition-transform`}>
                                         <User size={32} />
@@ -68,15 +68,15 @@ export default function TeamPage() {
                                         <p className="text-[#0071E3] font-bold text-sm mt-1">{member.specialization}</p>
                                     )}
                                     {member.branch_name && (
-                                        <p className="text-[11px] font-bold uppercase tracking-widest text-[#86868B] mt-3">{member.branch_name}</p>
+                                        <p className="text-[11px] font-bold uppercase tracking-widest text-neutral-500 mt-3">{member.branch_name}</p>
                                     )}
                                 </motion.div>
                             ))}
                         </div>
                     ) : (
-                        <div className="text-center py-20 bg-white rounded-[32px] border border-black/[0.06]">
-                            <Award size={40} className="text-[#86868B] mx-auto mb-4" />
-                            <p className="text-[#86868B] font-bold">Our team page is being updated. Check back soon!</p>
+                        <div className="text-center py-20 bg-white rounded-[2rem] border border-neutral-100 shadow-sm">
+                            <Award size={40} className="text-neutral-500 mx-auto mb-4" />
+                            <p className="text-neutral-500 font-bold">Our team page is being updated. Check back soon!</p>
                         </div>
                     )}
                 </div>

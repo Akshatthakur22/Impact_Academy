@@ -3,97 +3,120 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight, Play } from 'lucide-react';
+import { ArrowRight, Sparkles, Star } from 'lucide-react';
 
 export default function HeroSection() {
     return (
-        <section className="relative h-[80vh] min-h-[550px] w-full flex flex-col justify-center overflow-hidden bg-[#F5F5F7]">
-            {/* Immersive Background */}
-            <div className="absolute inset-0 z-0">
-                <img
-                    src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=2669&auto=format&fit=crop"
-                    alt="A young student focused and confident"
-                    className="w-full h-full object-cover object-top opacity-90 scale-105 animate-slow-zoom"
-                />
-                {/* Clean, gradient overlay that isn't too dark, keeping it Apple-clean but preserving text visibility */}
-                <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/20 to-black/70" />
-            </div>
+        <section className="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden bg-[#F6F6F4] min-h-[90vh] flex items-center">
+            {/* Playful background blobs */}
+            <div className="absolute top-0 right-0 w-[600px] h-[600px] bg-[#EEF4FF] rounded-full blur-[100px] -translate-y-1/2 translate-x-1/3 pointer-events-none" />
+            <div className="absolute bottom-0 left-0 w-[500px] h-[500px] bg-amber-50 rounded-full blur-[80px] translate-y-1/3 -translate-x-1/3 pointer-events-none" />
 
-            <div className="max-w-7xl mx-auto px-6 relative z-10 w-full flex flex-col items-center text-center mt-20">
-                <motion.div
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.6, ease: [0.16, 1, 0.3, 1] }}
-                    className="mb-6"
-                >
-                    <span className="px-4 py-1.5 rounded-full border border-white/30 bg-white/20 backdrop-blur-md text-white text-[10px] font-black uppercase tracking-[0.2em] shadow-sm">
-                        Indore's Premium Sports Academy
-                    </span>
-                </motion.div>
+            {/* Decorative SVG Elements (Doodles) */}
+            <svg className="absolute top-32 left-10 w-16 h-16 text-amber-300 opacity-60 animate-pulse hidden md:block" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 2l2.4 7.2h7.6l-6 4.8 2.4 7.2-6-4.8-6 4.8 2.4-7.2-6-4.8h7.6z" />
+            </svg>
+            <svg className="absolute bottom-40 right-20 w-12 h-12 text-[#0071E3] opacity-30 animate-bounce hidden md:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M8 14s1.5 2 4 2 4-2 4-2" />
+                <line x1="9" y1="9" x2="9.01" y2="9" />
+                <line x1="15" y1="9" x2="15.01" y2="9" />
+            </svg>
 
-                <motion.h1
-                    initial={{ opacity: 0, y: 30 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
-                    className="text-[clamp(2.5rem,7vw,6.5rem)] font-black text-white tracking-tighter leading-[1.05]"
-                >
-                    Build Confidence <br className="hidden md:block" /> That Lasts a Lifetime.
-                </motion.h1>
+            <div className="max-w-7xl mx-auto px-6 w-full relative z-10">
+                <div className="flex flex-col lg:flex-row items-center gap-12 lg:gap-16">
 
-                <motion.p
-                    initial={{ opacity: 0, y: 20 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    transition={{ duration: 0.8, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-                    className="mt-6 text-base sm:text-lg md:text-xl text-gray-200 max-w-2xl font-medium leading-relaxed"
-                >
-                    Give your child the gift of discipline, strength, and focus.
-                    World-class coaching in a supportive, high-energy environment.
-                </motion.p>
-
-                <motion.div
-                    initial={{ opacity: 0, scale: 0.95 }}
-                    animate={{ opacity: 1, scale: 1 }}
-                    transition={{ duration: 0.6, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
-                    className="mt-10 flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto"
-                >
-                    <Link
-                        href="/enroll"
-                        className="w-full sm:w-auto flex items-center justify-center gap-3 px-10 py-4 lg:py-5 bg-white text-[#1D1D1F] rounded-full font-black text-sm uppercase tracking-widest hover:scale-105 active:scale-95 transition-transform duration-300 shadow-xl"
+                    {/* Left: Text Content */}
+                    <motion.div
+                        initial={{ opacity: 0, x: -40 }}
+                        animate={{ opacity: 1, x: 0 }}
+                        transition={{ duration: 0.8, ease: "easeOut" }}
+                        className="flex-1 text-center lg:text-left"
                     >
-                        Enroll Now <ArrowRight size={18} />
-                    </Link>
+                        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white border border-[#0071E3]/20 mb-6 lg:mb-8 mx-auto lg:mx-0 shadow-sm">
+                            <Sparkles className="w-4 h-4 text-[#0071E3]" />
+                            <span className="text-sm font-bold text-[#0071E3] tracking-wide">
+                                Every champion starts somewhere.
+                            </span>
+                        </div>
 
-                    <button className="w-full sm:w-auto group flex items-center justify-center gap-4 px-8 py-4 lg:py-5 text-white bg-black/20 backdrop-blur-md rounded-full border border-white/20 hover:bg-white/30 active:scale-95 transition-all duration-300">
-                        <Play size={18} className="fill-white" />
-                        <span className="text-sm font-black uppercase tracking-widest">Watch Video</span>
-                    </button>
-                </motion.div>
-            </div>
+                        <h1 className="text-5xl sm:text-6xl lg:text-[4.5rem] font-extrabold tracking-tight text-neutral-900 leading-[1.1] mb-6">
+                            Where Kids <br className="hidden lg:block" />
+                            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#0071E3] to-blue-400">
+                                Discover Greatness!
+                            </span>
+                        </h1>
 
-            {/* Social Proof Row - Mobile Optimized */}
-            <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.6, duration: 0.8 }}
-                className="absolute bottom-0 inset-x-0 w-full bg-black/40 backdrop-blur-md border-t border-white/10 py-4"
-            >
-                <div className="max-w-7xl mx-auto px-6 flex items-center justify-between sm:justify-center sm:gap-16">
-                    <div className="flex flex-col items-center">
-                        <span className="text-white font-black text-lg md:text-2xl">500+</span>
-                        <span className="text-white/70 text-[10px] uppercase tracking-widest font-bold mt-1">Students</span>
-                    </div>
-                    <div className="w-px h-8 bg-white/20"></div>
-                    <div className="flex flex-col items-center">
-                        <span className="text-white font-black text-lg md:text-2xl">50+</span>
-                        <span className="text-white/70 text-[10px] uppercase tracking-widest font-bold mt-1">Medals</span>
-                    </div>
-                    <div className="w-px h-8 bg-white/20 hidden sm:block"></div>
-                    <div className="flex flex-col items-center hidden sm:flex">
-                        <span className="text-white font-black text-lg md:text-2xl">4</span>
-                        <span className="text-white/70 text-[10px] uppercase tracking-widest font-bold mt-1">Branches</span>
-                    </div>
+                        <p className="text-lg sm:text-xl text-neutral-600 font-medium leading-relaxed mb-8 lg:mb-10 max-w-2xl mx-auto lg:mx-0">
+                            Gymnastics, Martial Arts, and Fitness in a fun, safe, and high-energy environment. We build unshakeable confidence and discipline that lasts a lifetime.
+                        </p>
+
+                        <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <Link
+                                href="/programs"
+                                className="w-full sm:w-auto px-8 py-4 bg-[#0071E3] text-white rounded-full font-bold text-lg hover:bg-blue-600 active:scale-95 transition-all shadow-xl shadow-blue-500/20 flex items-center justify-center gap-2"
+                            >
+                                Explore Programs
+                            </Link>
+                            <Link
+                                href="/enroll"
+                                className="w-full sm:w-auto px-8 py-4 bg-white text-neutral-900 border-2 border-neutral-100 rounded-full font-bold text-lg hover:border-neutral-200 hover:bg-neutral-50 active:scale-95 transition-all shadow-sm flex items-center justify-center gap-2"
+                            >
+                                Enroll Now
+                                <ArrowRight size={20} className="text-[#0071E3]" />
+                            </Link>
+                        </div>
+
+                        <div className="mt-10 lg:mt-12 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <div className="flex -space-x-4">
+                                <img className="w-12 h-12 rounded-full border-4 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1517130038641-a774d04afb3c?auto=format&fit=crop&q=80&w=100&h=100" alt="Happy Student" />
+                                <img className="w-12 h-12 rounded-full border-4 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?auto=format&fit=crop&q=80&w=100&h=100" alt="Happy Student" />
+                                <img className="w-12 h-12 rounded-full border-4 border-white object-cover shadow-sm" src="https://images.unsplash.com/photo-1534438327276-14e5300c3a48?auto=format&fit=crop&q=80&w=100&h=100" alt="Happy Student" />
+                                <div className="w-12 h-12 rounded-full border-4 border-white bg-amber-100 flex items-center justify-center text-sm font-bold text-amber-600 shadow-sm z-10 relative">
+                                    500+
+                                </div>
+                            </div>
+                            <div className="text-sm font-medium text-neutral-600 text-center sm:text-left leading-tight">
+                                Join our family of <br className="hidden sm:block" />happy parents & students
+                            </div>
+                        </div>
+                    </motion.div>
+
+                    {/* Right: Friendly Image Frame */}
+                    <motion.div
+                        initial={{ opacity: 0, scale: 0.9, y: 30 }}
+                        animate={{ opacity: 1, scale: 1, y: 0 }}
+                        transition={{ duration: 1, ease: "easeOut" }}
+                        className="flex-1 w-full relative mt-8 lg:mt-0"
+                    >
+                        {/* Playful blob shape wrapper */}
+                        <div className="relative w-full aspect-square md:aspect-[4/5] bg-white rounded-[3rem] md:rounded-[4rem] rounded-tl-[5rem] rounded-br-[5rem] overflow-hidden shadow-2xl border-[12px] border-white">
+                            <img
+                                src="/images/lan1.png"
+                                alt="Kids Training Happy"
+                                className="w-full h-full object-cover hover:scale-105 transition-transform duration-700"
+                            />
+
+                            {/* Floating highlight card */}
+                            <motion.div
+                                initial={{ y: 20, opacity: 0 }}
+                                animate={{ y: 0, opacity: 1 }}
+                                transition={{ delay: 0.8 }}
+                                className="absolute bottom-6 left-1/2 -translate-x-1/2 md:-translate-x-0 md:left-6 bg-white/95 backdrop-blur-md px-5 py-4 rounded-2xl shadow-xl flex items-center gap-4 border border-neutral-100 w-max"
+                            >
+                                <div className="w-12 h-12 bg-amber-100 rounded-full flex items-center justify-center shrink-0">
+                                    <Star fill="currentColor" className="text-amber-500 w-6 h-6" />
+                                </div>
+                                <div>
+                                    <p className="text-sm font-extrabold text-neutral-900">Top Rated Academy</p>
+                                    <p className="text-xs font-medium text-neutral-500">Loved by kids & parents</p>
+                                </div>
+                            </motion.div>
+                        </div>
+                    </motion.div>
+
                 </div>
-            </motion.div>
+            </div>
         </section>
     );
 }

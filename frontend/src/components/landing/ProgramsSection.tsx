@@ -3,7 +3,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ArrowRight } from 'lucide-react';
+import { ArrowRight, Activity, HandHeart, ShieldCheck } from 'lucide-react';
 import api from '@/lib/api';
 
 type Program = {
@@ -15,7 +15,6 @@ type Program = {
     age_group: string | null;
 };
 
-// Map programs to high-energy unsplash images
 const PROGRAM_IMAGES: Record<string, string> = {
     'Wushu': 'https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=800&auto=format&fit=crop',
     'Gymnastics': 'https://images.unsplash.com/photo-1517130038641-a774d04afb3c?q=80&w=800&auto=format&fit=crop',
@@ -34,91 +33,91 @@ export default function ProgramsSection() {
     if (!programs.length) return null;
 
     return (
-        <section className="py-16 md:py-24 bg-white overflow-hidden">
-            <div className="max-w-7xl mx-auto px-6">
-                <div className="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-                    <div>
-                        <motion.h2
-                            initial={{ opacity: 0, y: 20 }}
-                            whileInView={{ opacity: 1, y: 0 }}
-                            viewport={{ once: true }}
-                            className="text-4xl md:text-5xl font-black text-[#1D1D1F] tracking-tighter uppercase"
-                        >
-                            Programs For <br className="hidden md:block" /> Every Age.
-                        </motion.h2>
-                        <div className="md:hidden text-xs font-bold uppercase tracking-widest text-gray-500 mt-4 mb-2">
-                            Swipe to explore →
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <section className="py-24 md:py-32 bg-white relative overflow-hidden">
+            {/* Soft decorative background shapes */}
+            <div className="absolute top-20 left-10 w-64 h-64 bg-blue-50 rounded-full blur-[80px] -z-10" />
+            <div className="absolute bottom-20 right-10 w-96 h-96 bg-amber-50 rounded-full blur-[100px] -z-10" />
 
-            {/* Swipeable container for mobile, Grid for desktop */}
-            <div className="w-full pl-6 md:px-6 max-w-7xl mx-auto">
-                <div className="flex md:grid md:grid-cols-2 lg:grid-cols-3 gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth hide-scrollbar pb-8 pr-6 md:pr-0">
-                    {programs.map((p, idx) => {
-                        const bgImage = PROGRAM_IMAGES[p.name] || 'https://images.unsplash.com/photo-1534438327276-14e5300c3a48?q=80&w=800&auto=format&fit=crop';
+            <div className="max-w-7xl mx-auto px-6">
+
+                <motion.div
+                    initial={{ opacity: 0, y: 24 }}
+                    whileInView={{ opacity: 1, y: 0 }}
+                    viewport={{ once: true }}
+                    transition={{ duration: 0.6 }}
+                    className="text-center mb-16 md:mb-20 space-y-4"
+                >
+                    <h2 className="text-4xl md:text-5xl lg:text-6xl font-extrabold text-neutral-900 tracking-tight">
+                        Find the Perfect <span className="text-[#0071E3] relative whitespace-nowrap">
+                            Program
+                            <svg className="absolute -bottom-2 left-0 w-full h-3 text-amber-300" viewBox="0 0 100 10" preserveAspectRatio="none">
+                                <path d="M0 5 Q 50 10 100 5" fill="transparent" stroke="currentColor" strokeWidth="4" strokeLinecap="round" />
+                            </svg>
+                        </span>
+                    </h2>
+                    <p className="text-lg md:text-xl text-neutral-500 font-medium max-w-2xl mx-auto">
+                        Explore our engaging training programs designed specifically to help young athletes build strength and have fun!
+                    </p>
+                </motion.div>
+
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    {programs.slice(0, 5).map((p, idx) => {
+                        const bgImage = PROGRAM_IMAGES[p.name] || 'https://images.unsplash.com/photo-1541534741688-6078c6bfb5c5?q=80&w=800&auto=format&fit=crop';
+                        // Alternate card layouts slightly
+                        const isFeatured = idx === 0 || idx === 3;
 
                         return (
                             <motion.div
                                 key={p.id}
-                                initial={{ opacity: 0, y: 20 }}
+                                initial={{ opacity: 0, y: 30 }}
                                 whileInView={{ opacity: 1, y: 0 }}
-                                viewport={{ once: true }}
+                                viewport={{ once: true, margin: "-50px" }}
                                 transition={{ delay: idx * 0.1, duration: 0.5 }}
-                                className="group relative min-w-[240px] sm:min-w-[260px] md:min-w-0 flex-shrink-0 snap-start rounded-[2rem] overflow-hidden bg-[#1D1D1F] aspect-[3/4] md:aspect-[4/5] shadow-sm hover:shadow-2xl transition-all duration-300"
+                                className={`group bg-white rounded-[2rem] overflow-hidden shadow-[0_8px_30px_rgb(0,0,0,0.06)] border border-neutral-100 flex flex-col hover:-translate-y-2 transition-transform duration-300 ${isFeatured ? 'md:col-span-2 lg:col-span-2 flex-row' : ''}`}
                             >
-                                <img
-                                    src={bgImage}
-                                    alt={p.name}
-                                    className="w-full h-full object-cover opacity-80 group-hover:opacity-60 group-hover:scale-105 transition-all duration-700 ease-[cubic-bezier(0.25,1,0.5,1)]"
-                                />
-                                <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/20 to-transparent" />
-
-                                <div className="absolute inset-x-0 bottom-0 p-6 md:p-8 flex flex-col justify-end">
+                                <div className={`relative ${isFeatured ? 'w-full md:w-1/2 h-64 md:h-auto' : 'w-full h-64'} overflow-hidden`}>
+                                    <img
+                                        src={bgImage}
+                                        alt={p.name}
+                                        className="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-700"
+                                    />
                                     {p.age_group && (
-                                        <span className="inline-block w-max px-3 py-1 bg-white/20 backdrop-blur-md rounded-full text-[10px] font-black uppercase tracking-widest text-white mb-3">
-                                            {p.age_group}
-                                        </span>
+                                        <div className="absolute top-4 left-4 bg-white/95 backdrop-blur-sm px-3 py-1.5 rounded-full shadow-sm border border-neutral-100">
+                                            <span className="text-xs font-bold text-neutral-800 tracking-wide uppercase">
+                                                {p.age_group}
+                                            </span>
+                                        </div>
                                     )}
-                                    <h3 className="text-2xl md:text-3xl font-black text-white uppercase tracking-tight mb-2">
-                                        {p.name}
-                                    </h3>
+                                </div>
 
-                                    <div className="h-0 opacity-0 group-hover:h-auto group-hover:opacity-100 group-hover:mt-4 transition-all duration-300 overflow-hidden hidden md:block">
-                                        <Link
-                                            href={`/enroll?program=${p.slug}`}
-                                            className="inline-flex items-center gap-2 w-full py-4 justify-center bg-[#0071E3] text-white font-black text-xs uppercase tracking-widest rounded-xl hover:bg-[#005bb5] transition-colors"
-                                        >
-                                            Enroll Now <ArrowRight size={14} />
-                                        </Link>
+                                <div className={`p-8 md:p-10 flex flex-col justify-between ${isFeatured ? 'w-full md:w-1/2' : 'w-full'}`}>
+                                    <div>
+                                        <div className="w-12 h-12 bg-blue-50 text-[#0071E3] rounded-2xl flex items-center justify-center mb-6">
+                                            {idx % 2 === 0 ? <Activity size={24} /> : idx % 3 === 0 ? <HandHeart size={24} /> : <ShieldCheck size={24} />}
+                                        </div>
+                                        <h3 className="text-2xl md:text-3xl font-bold text-neutral-900 mb-3">
+                                            {p.name}
+                                        </h3>
+                                        <p className="text-neutral-500 font-medium leading-relaxed mb-8">
+                                            {p.short_desc || 'Building foundational skills, physical fitness, and mental confidence in a supportive environment.'}
+                                        </p>
                                     </div>
 
-                                    {/* Mobile always visible CTA */}
-                                    <div className="md:hidden mt-4">
-                                        <Link
-                                            href={`/enroll?program=${p.slug}`}
-                                            className="inline-flex items-center gap-2 text-white text-sm font-black uppercase tracking-widest"
-                                        >
-                                            Enroll Now <ArrowRight size={16} />
-                                        </Link>
-                                    </div>
+                                    <Link
+                                        href={`/enroll?program=${p.slug}`}
+                                        className="inline-flex items-center gap-2 text-[#0071E3] font-bold text-lg group/link mt-auto w-max"
+                                    >
+                                        Learn More
+                                        <div className="w-8 h-8 rounded-full bg-blue-50 flex items-center justify-center group-hover/link:bg-[#0071E3] group-hover/link:text-white transition-colors">
+                                            <ArrowRight size={16} />
+                                        </div>
+                                    </Link>
                                 </div>
                             </motion.div>
                         );
                     })}
                 </div>
             </div>
-
-            <style jsx global>{`
-                .hide-scrollbar::-webkit-scrollbar {
-                    display: none;
-                }
-                .hide-scrollbar {
-                    -ms-overflow-style: none;
-                    scrollbar-width: none;
-                }
-            `}</style>
         </section>
     );
 }

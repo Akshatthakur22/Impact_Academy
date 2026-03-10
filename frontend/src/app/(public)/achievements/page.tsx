@@ -43,7 +43,7 @@ export default function AchievementsPage() {
     return (
         <>
             {/* Hero */}
-            <section className="relative py-32 px-6 bg-gradient-to-b from-[#F5F5F7] to-white overflow-hidden">
+            <section className="relative py-32 px-6 bg-white overflow-hidden">
                 <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[60%] h-[60%] bg-yellow-500/5 rounded-full blur-[120px] pointer-events-none" />
                 <div className="max-w-4xl mx-auto text-center relative z-10">
                     <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="text-[11px] font-black uppercase tracking-[0.4em] text-[#0071E3] mb-4">
@@ -52,7 +52,7 @@ export default function AchievementsPage() {
                     <motion.h1 initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="text-5xl md:text-7xl font-black tracking-tight mb-6">
                         Achievements
                     </motion.h1>
-                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-lg text-[#86868B] font-medium max-w-2xl mx-auto">
+                    <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.1 }} className="text-lg text-neutral-500 font-medium max-w-2xl mx-auto">
                         Our students don&apos;t just train — they compete, they win, and they make us proud.
                     </motion.p>
                 </div>
@@ -74,7 +74,7 @@ export default function AchievementsPage() {
                                     whileInView={{ opacity: 1, y: 0 }}
                                     viewport={{ once: true }}
                                     transition={{ delay: idx * 0.05 }}
-                                    className="bg-white rounded-[28px] border border-black/[0.06] overflow-hidden hover:shadow-xl hover:shadow-black/[0.03] transition-all"
+                                    className="bg-white rounded-[2rem] border border-neutral-100 shadow-sm overflow-hidden hover:shadow-xl hover:shadow-black/[0.03] transition-all"
                                 >
                                     {a.image_url && (
                                         <div className="aspect-video overflow-hidden">
@@ -94,12 +94,12 @@ export default function AchievementsPage() {
                                         </div>
                                         <h3 className="text-lg font-black tracking-tight">{a.title}</h3>
                                         {a.competition && (
-                                            <p className="text-sm text-[#86868B] font-medium">{a.competition}</p>
+                                            <p className="text-sm text-neutral-500 font-medium">{a.competition}</p>
                                         )}
                                         <div className="flex items-center justify-between pt-2">
                                             <p className="text-xs font-bold text-[#0071E3]">{a.student_first_name}</p>
                                             {a.date && (
-                                                <p className="text-[10px] font-bold text-[#86868B] uppercase tracking-widest">
+                                                <p className="text-[10px] font-bold text-neutral-500 uppercase tracking-widest">
                                                     {new Date(a.date).toLocaleDateString('en-IN', { month: 'short', year: 'numeric' })}
                                                 </p>
                                             )}
@@ -109,10 +109,10 @@ export default function AchievementsPage() {
                             ))}
                         </div>
                     ) : (
-                        <div className="text-center py-20 bg-white rounded-[32px] border border-black/[0.06]">
+                        <div className="text-center py-20 bg-white rounded-[2rem] border border-neutral-100 shadow-sm">
                             <Trophy size={48} className="text-yellow-500 mx-auto mb-4" />
-                            <h3 className="text-xl font-black mb-2">More achievements coming soon!</h3>
-                            <p className="text-[#86868B] font-medium">Our students are training hard. Check back for their latest wins.</p>
+                            <h3 className="text-xl font-black mb-2 text-neutral-900">More achievements coming soon!</h3>
+                            <p className="text-neutral-500 font-medium">Our students are training hard. Check back for their latest wins.</p>
                         </div>
                     )}
                 </div>
