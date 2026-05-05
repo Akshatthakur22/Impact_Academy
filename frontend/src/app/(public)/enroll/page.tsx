@@ -74,8 +74,11 @@ function EnrollFormContent() {
     setSubmitting(true);
     setError(null);
 
+    console.log('🔍 DEBUG: Submitting form with data:', form);
+
     try {
-      await api.post('/public/enroll', {
+      console.log('🔍 DEBUG: Making API call to /public/enroll');
+      const response = await api.post('/public/enroll', {
         student_name: form.student_name,
         age: form.age ? parseInt(form.age) : null,
         gender: form.gender || null,
@@ -87,8 +90,10 @@ function EnrollFormContent() {
         message: form.message || null,
       });
 
+      console.log('✅ DEBUG: API call successful:', response.data);
       setSubmitted(true);
     } catch (err: any) {
+      console.log('❌ DEBUG: API call failed:', err);
       setError(err?.response?.data?.detail || 'Something went wrong.');
     } finally {
       setSubmitting(false);
@@ -110,11 +115,20 @@ function EnrollFormContent() {
 
           <div>
             <h1 className="text-4xl font-semibold tracking-tight text-neutral-900 mb-3">
-              Application Received!
+              Application Received! 🎉
             </h1>
-            <p className="text-lg text-neutral-500 leading-relaxed">
-              Our team will review your details and contact you within <strong className="text-neutral-900">24 hours</strong>.
+            <p className="text-lg text-neutral-500 leading-relaxed mb-4">
+              Thank you for your interest in Impact Academy! We've received your application and sent a confirmation email to you.
             </p>
+            <div className="bg-blue-50 border border-blue-200 rounded-2xl p-4 mb-4">
+              <h3 className="font-semibold text-blue-900 mb-2">What happens next?</h3>
+              <ol className="text-sm text-blue-800 space-y-1">
+                <li>1. Our team will review your application within 24 hours</li>
+                <li>2. You'll receive an email notification about our decision</li>
+                <li>3. If approved, you'll get login credentials to access your dashboard</li>
+                <li>4. You can then track your child's progress and manage payments</li>
+              </ol>
+            </div>
           </div>
 
           <div className="flex flex-col gap-4 pt-6">

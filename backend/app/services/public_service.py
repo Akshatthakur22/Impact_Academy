@@ -17,6 +17,8 @@ from app.models.enrollment_request import EnrollmentRequest, EnrollmentStatus
 from app.models.user import User
 from app.schemas.public import EnrollmentCreateRequest
 from app.utils.exceptions import BadRequestException, NotFoundException
+from app.services.email_service import email_service
+from app.services.notification_service import create_notification
 
 
 async def get_public_programs(db: AsyncSession) -> list[dict]:
@@ -167,6 +169,7 @@ async def create_enrollment_request(
     """
     Create a new enrollment request from the public form.
     Validates branch and program existence if provided.
+    Sends confirmation email and creates admin notifications.
     """
     # Validate branch exists if provided
     if data.branch_id:
@@ -194,4 +197,32 @@ async def create_enrollment_request(
     )
     db.add(enrollment)
     await db.flush()
+
+    # Send confirmation email to enrollee
+    if data.email:
+        print(f"🔍 DEBUG: Sending confirmation email to {data.email}")
+        email_sent = await email_service.send_enrollment_confirmation(
+            parent_name=data.parent_name,
+            student_name=data.student_name,
+            to_email=data.email,
+            enrollment_id=enrollment.id
+        )
+        print(f"🔍 DEBUG: Email sent result: {email_sent}")
+
+    # Create notifications for all admin users
+    print(f"🔍 DEBUG: Creating admin notifications")
+    admin_users = await db.execute(
+        select(User).where(User.role.has(name="admin"))
+    )
+    admins = admin_users.scalars().all()
+
+    for admin in admins:
+        await create_notification(
+            user_id=admin.id,
+            title="📋 New Enrollment Application",
+            message=f"New enrollment application received for {data.student_name} from {data.parent_name}. Application ID: #{enrollment.id}",
+            notif_type="enrollment_request",
+            db=db
+        )
+
     return enrollment

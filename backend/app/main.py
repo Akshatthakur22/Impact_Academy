@@ -27,6 +27,7 @@ from app.api import (
     notifications,
     branches,
     public,
+    enrollments,
 )
 
 settings = get_settings()
@@ -80,6 +81,7 @@ app.include_router(analytics.router, prefix=API_PREFIX)
 app.include_router(notifications.router, prefix=API_PREFIX)
 app.include_router(branches.router, prefix=API_PREFIX)
 app.include_router(public.router, prefix=API_PREFIX)
+app.include_router(enrollments.router, prefix=API_PREFIX)
 
 
 # ── Health Check ─────────────────────────────────────────────────────
